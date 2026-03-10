@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>florkw &mdash; Portf&oacute;lio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe',
+                            300: '#c4b5fd', 400: '#a78bfa', 500: '#8b5cf6',
+                            600: '#7c3aed', 700: '#6d28d9', 800: '#5b21b6',
+                            900: '#4c1d95', 950: '#2e1065',
+                        },
+                        dark: { 900: '#030303', 800: '#0a0a0b', 700: '#111113', 600: '#1a1a1e' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --glow: rgba(139, 92, 246, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #030303;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        #star-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .nebula-container {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(124, 58, 237, 0.09) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(192, 38, 211, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(30, 64, 175, 0.04) 0%, transparent 50%);
+            animation: nebulaPulse 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes nebulaPulse {
+            0% {
+                opacity: .6;
+                transform: scale(1)
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.1)
+            }
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-dark {
+            background: rgba(10, 10, 11, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-purple {
+            background: linear-gradient(135deg, #ddd6fe 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-green {
+            background: linear-gradient(135deg, #86efac 0%, #16a34a 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-red {
+            background: linear-gradient(135deg, #fca5a5 0%, #dc2626 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-yellow {
+            background: linear-gradient(135deg, #fde68a 0%, #d97706 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+            transition: all .3s ease;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .card-hover {
+            transition: all .3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139, 92, 246, 0.3);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.1);
+        }
+
+        .mc-card-hover {
+            transition: all .3s ease;
+        }
+
+        .mc-card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(34, 197, 94, 0.35) !important;
+            box-shadow: 0 20px 40px rgba(34, 197, 94, 0.08);
+        }
+
+        .rb-card-hover {
+            transition: all .3s ease;
+        }
+
+        .rb-card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(220, 38, 38, 0.35) !important;
+            box-shadow: 0 20px 40px rgba(220, 38, 38, 0.08);
+        }
+
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform .1s ease-out;
+            will-change: transform;
+        }
+
+        .tilt-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 50%), rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+            opacity: var(--shine-opacity, 0);
+            transition: opacity .3s;
+            pointer-events: none;
+            z-index: 10;
+            border-radius: inherit;
+        }
+
+        .tilt-content {
+            transform: translateZ(50px);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-18px)
+            }
+        }
+
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .dot-online {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5)
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(34, 197, 94, 0)
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #030303;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1a1a1e;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7c3aed;
+        }
+
+        .plan-badge {
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .badge-mc {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.25);
+        }
+
+        .badge-rb {
+            background: rgba(220, 38, 38, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(220, 38, 38, 0.25);
+        }
+
+        .badge-pro {
+            background: rgba(124, 58, 237, 0.2);
+            color: #a78bfa;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .badge-sk {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+
+        .skill-bar {
+            height: 6px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            border-radius: 99px;
+        }
+
+        .skill-fill-green {
+            background: linear-gradient(90deg, #16a34a, #4ade80);
+        }
+
+        .skill-fill-red {
+            background: linear-gradient(90deg, #dc2626, #f87171);
+        }
+
+        .skill-fill-purple {
+            background: linear-gradient(90deg, #7c3aed, #a78bfa);
+        }
+
+        .skill-fill-yellow {
+            background: linear-gradient(90deg, #d97706, #fbbf24);
+        }
+
+        .skill-fill-orange {
+            background: linear-gradient(90deg, #ea580c, #fb923c);
+        }
+
+        .mc-soon {
+            background: repeating-linear-gradient(45deg, rgba(124, 58, 237, 0.02), rgba(124, 58, 237, 0.02) 10px, transparent 10px, transparent 20px);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.3), transparent);
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #94a3b8;
+            display: inline-block;
+            margin: 3px 2px;
+        }
+
+        .avatar-ring {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #a78bfa, #4c1d95);
+            padding: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 40px rgba(124, 58, 237, 0.45);
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a0a0b 60%, #1a1a1e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 900;
+            font-family: 'Syne', sans-serif;
+        }
+
+        /* ── MOBILE NAV ── */
+        #mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(3, 3, 3, 0.98);
+            backdrop-filter: blur(20px);
+        }
+
+        #mobile-menu.open {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        #mobile-menu a {
+            font-size: 1.8rem;
+            font-family: 'Syne', sans-serif;
+            font-weight: 900;
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        #mobile-menu a:hover {
+            color: #a78bfa;
+        }
+
+        /* ── CODE BLOCK ── */
+        .code-block {
+            background: rgba(10, 10, 11, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            overflow: hidden;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .code-header {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .code-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .code-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .code-body {
+            padding: 20px;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        /* Skript syntax colors */
+        .sk-keyword {
+            color: #a78bfa;
+        }
+
+        .sk-string {
+            color: #86efac;
+        }
+
+        .sk-comment {
+            color: #4b5563;
+            font-style: italic;
+        }
+
+        .sk-event {
+            color: #fbbf24;
+        }
+
+        .sk-number {
+            color: #f87171;
+        }
+
+        .sk-func {
+            color: #67e8f9;
+        }
+
+        .sk-var {
+            color: #fb923c;
+        }
+
+        .sk-plain {
+            color: #d1d5db;
+        }
+
+        /* Mobile tweaks */
+        @media(max-width:768px) {
+            .hero-title {
+                font-size: 3.5rem !important;
+            }
+
+            .float-anim {
+                animation: none;
+            }
+
+            .tilt-card {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+    <canvas id="star-canvas"></canvas>
+    <div class="nebula-container"></div>
+
+    <!-- ── MOBILE MENU ── -->
+    <div id="mobile-menu">
+        <button onclick="toggleMobileMenu()"
+            style="position:absolute;top:24px;right:24px;background:none;border:none;color:#e2e8f0;font-size:1.5rem;cursor:pointer;">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <a href="#home" onclick="closeMobileNav(this)">In&iacute;cio</a>
+        <a href="#sobre" onclick="closeMobileNav(this)">Sobre</a>
+        <a href="#minecraft" onclick="closeMobileNav(this)">Minecraft</a>
+        <a href="#skript" onclick="closeMobileNav(this)">Skript</a>
+        <a href="#roblox" onclick="closeMobileNav(this)">Roblox</a>
+        <a href="#contato" onclick="closeMobileNav(this)" style="color:#a78bfa">Contratar</a>
+    </div>
+
+    <!-- ───────────── NAVBAR ───────────── -->
+    <nav class="fixed w-full z-[100] transition-all duration-300 px-4 sm:px-6 py-4" id="navbar">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass flex items-center justify-between h-16 px-4 sm:px-6 rounded-2xl">
+
+                <a href="#home" class="flex items-center gap-3">
+                    <div
+                        style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#4c1d95);box-shadow:0 0 20px rgba(124,58,237,0.4);display:flex;align-items:center;justify-content:center;">
+                        <i class="fa-solid fa-star text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl font-display font-bold text-white tracking-tight">
+                        flork<span class="text-brand-400">w</span>
+                    </span>
+                </a>
+
+                <!-- Desktop nav -->
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="#home"
+                        class="text-sm font-semibold text-gray-400 hover:text-white px-4 py-2 rounded-lg transition-colors">In&iacute;cio</a>
+                    <a href="#sobre"
+                        class="text-sm font-semibold text-gray-400 hover:text-white px-4 py-2 rounded-lg transition-colors">Sobre</a>
+                    <a href="#minecraft"
+                        class="text-sm font-semibold text-gray-400 hover:text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-1">
+                        Minecraft <span class="plan-badge badge-mc ml-1">MC</span>
+                    </a>
+                    <a href="#skript"
+                        class="text-sm font-semibold text-gray-400 hover:text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-1">
+                        Skript <span class="plan-badge badge-sk ml-1">SK</span>
+                    </a>
+                    <a href="#roblox"
+                        class="text-sm font-semibold text-gray-400 hover:text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-1">
+                        Roblox <span class="plan-badge badge-rb ml-1">RB</span>
+                    </a>
+                    <a href="#contato"
+                        class="text-sm font-semibold text-gray-400 hover:text-white px-4 py-2 rounded-lg transition-colors">Contato</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="#contato"
+                        class="btn-primary px-4 sm:px-5 py-2 rounded-xl text-sm font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-handshake"></i><span class="hidden sm:inline">Contratar</span>
+                    </a>
+                    <!-- Hamburguer mobile -->
+                    <button onclick="toggleMobileMenu()"
+                        class="md:hidden glass w-10 h-10 rounded-xl flex items-center justify-center text-gray-400 hover:text-white transition-colors"
+                        style="flex-shrink:0">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ───────────── HERO ───────────── -->
+    <section id="home"
+        class="relative pt-28 sm:pt-32 pb-16 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full text-center lg:text-left">
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div>
+                    <div
+                        class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-xs font-bold text-brand-400 mb-5 border-brand-500/20">
+                        <div class="dot-online"></div>
+                        Dispon&iacute;vel para projetos
+                    </div>
+                    <h1
+                        class="hero-title text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-black text-white leading-[1.05] tracking-tight mb-6">
+                        flork<span class="text-gradient-purple italic">w</span><br>
+                        <span class="text-gradient">cria.</span><br>
+                        <span class="text-gradient-purple">programa.</span>
+                    </h1>
+                    <p
+                        class="text-base sm:text-lg text-gray-400 font-medium max-w-lg mx-auto lg:mx-0 leading-relaxed mb-5">
+                        Criador multim&iacute;dia em <strong class="text-green-400">Minecraft</strong> e <strong
+                            class="text-red-400">Roblox</strong>. Builder, Skripter, dublador profissional e dev Lua.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-7 justify-center lg:justify-start">
+                        <span class="plan-badge badge-mc"><i class="fa-solid fa-cube mr-1"></i>Builder MC</span>
+                        <span class="plan-badge badge-sk"><i class="fa-solid fa-scroll mr-1"></i>Skript</span>
+                        <span class="plan-badge badge-rb"><i class="fa-solid fa-gamepad mr-1"></i>Roblox</span>
+                        <span class="plan-badge badge-pro"><i class="fa-solid fa-microphone mr-1"></i>Dublador</span>
+                    </div>
+                    <div class="flex flex-wrap gap-3 sm:gap-5 justify-center lg:justify-start">
+                        <a href="#minecraft"
+                            class="flex items-center gap-2 sm:gap-3 glass px-5 sm:px-8 py-3 sm:py-4 rounded-2xl font-bold text-base sm:text-lg text-green-400 hover:border-green-500/50 transition-all"
+                            style="border:1px solid rgba(34,197,94,0.25)">
+                            <i class="fa-solid fa-cube"></i> Minecraft
+                        </a>
+                        <a href="#roblox"
+                            class="flex items-center gap-2 sm:gap-3 glass px-5 sm:px-8 py-3 sm:py-4 rounded-2xl font-bold text-base sm:text-lg text-red-400 hover:border-red-500/50 transition-all"
+                            style="border:1px solid rgba(220,38,38,0.25)">
+                            <i class="fa-solid fa-gamepad"></i> Roblox
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Card -->
+                <div class="relative flex justify-center items-center mt-8 lg:mt-0">
+                    <div class="absolute inset-0 bg-brand-600/20 blur-[120px] rounded-full"></div>
+                    <div class="relative float-anim lg:mt-40">
+                        <div class="glass p-7 sm:p-10 rounded-[40px] text-center border-brand-500/20 shadow-2xl shadow-brand-500/10"
+                            style="min-width:240px;max-width:320px;">
+                            <div class="flex justify-center mb-4">
+                                <div class="avatar-ring">
+                                    <div class="avatar-inner">
+                                        <span class="text-gradient">fw</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-xl sm:text-2xl font-display font-black text-white mb-1">florkw</div>
+                            <div class="text-xs text-brand-400 font-bold mb-4 sm:mb-5">Criador Multim&iacute;dia</div>
+                            <div class="grid grid-cols-2 gap-2 sm:gap-3">
+                                <div class="glass p-2 sm:p-3 rounded-2xl text-center">
+                                    <div class="text-base sm:text-xl font-display font-black text-green-400">Dev
+                                    </div>
+                                    <div
+                                        class="text-[9px] sm:text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">
+                                        Minecraft</div>
+                                </div>
+                                <div class="glass p-2 sm:p-3 rounded-2xl text-center">
+                                    <div class="text-base sm:text-xl font-display font-black text-yellow-400">Skript
+                                    </div>
+                                    <div
+                                        class="text-[9px] sm:text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">
+                                        Plugin MC</div>
+                                </div>
+                                <div class="glass p-2 sm:p-3 rounded-2xl text-center">
+                                    <div class="text-base sm:text-xl font-display font-black text-white">4 anos</div>
+                                    <div
+                                        class="text-[9px] sm:text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">
+                                        Dublador</div>
+                                </div>
+                                <div class="glass p-2 sm:p-3 rounded-2xl text-center">
+                                    <div class="text-base sm:text-xl font-display font-black text-red-400">Blox</div>
+                                    <div
+                                        class="text-[9px] sm:text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">
+                                        Dev</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="mt-16 sm:mt-24 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
+                <div class="glass p-4 sm:p-6 rounded-[24px] text-center card-hover">
+                    <div class="text-2xl sm:text-3xl font-display font-black text-white counter" data-target="4">0</div>
+                    <p class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-widest mt-1">Anos
+                        Dublando</p>
+                </div>
+                <div class="glass p-4 sm:p-6 rounded-[24px] text-center card-hover">
+                    <div class="text-2xl sm:text-3xl font-display font-black text-green-400">Bom</div>
+                    <p class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-widest mt-1">Builder MC
+                    </p>
+                </div>
+                <div class="glass p-4 sm:p-6 rounded-[24px] text-center card-hover">
+                    <div class="text-2xl sm:text-3xl font-display font-black text-yellow-400">Sk</div>
+                    <p class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-widest mt-1">Skript Dev
+                    </p>
+                </div>
+                <div class="glass p-4 sm:p-6 rounded-[24px] text-center card-hover">
+                    <div class="text-2xl sm:text-3xl font-display font-black text-brand-400">&infin;</div>
+                    <p class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-widest mt-1">
+                        Criatividade</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ───────────── SOBRE ───────────── -->
+    <section id="sobre" class="py-16 sm:py-24 relative bg-dark-800/50 mc-soon">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 sm:mb-16">
+                <div
+                    class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-xs font-bold text-brand-400 mb-5 border-brand-500/20">
+                    <i class="fa-solid fa-user-astronaut"></i> SOBRE MIM
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-black text-white mb-4">
+                    Quem &eacute; o <span class="text-gradient-purple italic">florkw?</span>
+                </h2>
+                <p class="text-gray-500 max-w-xl mx-auto font-medium text-sm sm:text-base">
+                    Criador apaixonado com experi&ecirc;ncia real nos maiores universos de jogos do mundo.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Dublador -->
+                <div
+                    class="tilt-card glass p-6 sm:p-8 rounded-[32px] sm:rounded-[40px] relative overflow-hidden card-hover">
+                    <div class="tilt-content">
+                        <div
+                            class="w-12 h-12 bg-brand-600/20 rounded-2xl flex items-center justify-center text-brand-400 text-xl mb-5">
+                            <i class="fa-solid fa-microphone-lines"></i>
+                        </div>
+                        <div class="plan-badge badge-pro mb-3">Muito Bom</div>
+                        <h3 class="text-lg font-display font-black text-white mb-2">Dublador</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            4 anos. Vozes femininas, vil&otilde;es, narra&ccedil;&atilde;o, efeitos sonoros e
+                            m&uacute;sicas originais.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Builder MC -->
+                <div class="tilt-card glass p-6 sm:p-8 rounded-[32px] sm:rounded-[40px] relative overflow-hidden mc-card-hover"
+                    style="border:1px solid rgba(34,197,94,0.15)">
+                    <div class="tilt-content">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-green-400 text-xl mb-5"
+                            style="background:rgba(34,197,94,0.15)">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <div class="plan-badge badge-mc mb-3">Bom</div>
+                        <h3 class="text-lg font-display font-black text-white mb-2">Builder MC</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Builds detalhadas, mapas e configura&ccedil;&atilde;o de servidores Minecraft.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Skript -->
+                <div class="tilt-card glass p-6 sm:p-8 rounded-[32px] sm:rounded-[40px] relative overflow-hidden"
+                    style="border:1px solid rgba(245,158,11,0.15);transition:all .3s ease;"
+                    onmouseenter="this.style.borderColor='rgba(245,158,11,0.35)'"
+                    onmouseleave="this.style.borderColor='rgba(245,158,11,0.15)'">
+                    <div class="tilt-content">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-yellow-400 text-xl mb-5"
+                            style="background:rgba(245,158,11,0.12)">
+                            <i class="fa-solid fa-scroll"></i>
+                        </div>
+                        <div class="plan-badge badge-sk mb-3">Bom</div>
+                        <h3 class="text-lg font-display font-black text-white mb-2">Skript</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Plugin do Minecraft. Sistemas, comandos, eventos e automa&ccedil;&otilde;es para servidores.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Roblox -->
+                <div class="tilt-card glass p-6 sm:p-8 rounded-[32px] sm:rounded-[40px] relative overflow-hidden rb-card-hover"
+                    style="border:1px solid rgba(220,38,38,0.15)">
+                    <div class="tilt-content">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-red-400 text-xl mb-5"
+                            style="background:rgba(220,38,38,0.15)">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div class="plan-badge badge-rb mb-3">Iniciante+</div>
+                        <h3 class="text-lg font-display font-black text-white mb-2">Roblox / Lua</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Builds no Roblox, anima&ccedil;&otilde;es e Lua no n&iacute;vel iniciante em
+                            desenvolvimento.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ───────────── MINECRAFT ───────────── -->
+    <section id="minecraft" class="py-16 sm:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 sm:mb-16">
+                <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-xs font-bold text-green-400 mb-5"
+                    style="border:1px solid rgba(34,197,94,0.25)">
+                    <i class="fa-solid fa-cube"></i> MINECRAFT
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-black text-white mb-4">
+                    Experi&ecirc;ncia em <span class="text-gradient-green italic">Minecraft</span>
+                </h2>
+                <p class="text-gray-500 max-w-xl mx-auto font-medium text-sm sm:text-base">
+                    Builder, skripter e consultor &mdash; do zero &agrave; execu&ccedil;&atilde;o no Minecraft.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Skills -->
+                <div class="glass p-7 sm:p-10 rounded-[32px] sm:rounded-[40px]"
+                    style="border:1px solid rgba(34,197,94,0.15)">
+                    <h3
+                        class="text-lg sm:text-xl font-display font-black text-white mb-6 sm:mb-8 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-bar text-green-400"></i> N&iacute;vel de Habilidade
+                    </h3>
+                    <div class="space-y-5 sm:space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2"><span class="text-sm font-bold text-gray-300">Builds
+                                    &amp; Constru&ccedil;&atilde;o</span><span
+                                    class="text-xs font-black text-green-400">85%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill skill-fill-green" style="width:85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2"><span
+                                    class="text-sm font-bold text-gray-300">Cria&ccedil;&atilde;o de Mapas</span><span
+                                    class="text-xs font-black text-green-400">80%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill skill-fill-green" style="width:80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2"><span
+                                    class="text-sm font-bold text-gray-300">Configura&ccedil;&atilde;o de
+                                    Servidores</span><span class="text-xs font-black text-green-400">78%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill skill-fill-green" style="width:78%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2"><span
+                                    class="text-sm font-bold text-gray-300">Recomenda&ccedil;&otilde;es &amp;
+                                    Consultoria</span><span class="text-xs font-black text-green-400">88%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-fill skill-fill-green" style="width:88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 sm:mt-8 pt-5 sm:pt-6" style="border-top:1px solid rgba(255,255,255,0.05)">
+                        <h4 class="text-xs font-black text-gray-500 uppercase tracking-widest mb-3">&Aacute;reas de
+                            Atua&ccedil;&atilde;o</h4>
+                        <div>
+                            <span class="tag">Java Edition</span><span class="tag">Bedrock</span>
+                            <span class="tag">Survival</span><span class="tag">Creative</span>
+                            <span class="tag">Servidores</span><span class="tag">Mini-games</span>
+                            <span class="tag">Mapas Custom</span><span class="tag">Redstone</span>
+                            <span class="tag">Consultoria</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div class="space-y-3 sm:space-y-4">
+                    <div class="glass p-5 sm:p-7 rounded-[24px] sm:rounded-[28px] mc-card-hover"
+                        style="border:1px solid rgba(34,197,94,0.1)">
+                        <div class="flex items-start gap-3 sm:gap-4">
+                            <div class="w-10 sm:w-12 h-10 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center text-green-400 text-lg sm:text-xl flex-shrink-0"
+                                style="background:rgba(34,197,94,0.12)"><i class="fa-solid fa-hammer"></i></div>
+                            <div>
+                                <h4 class="font-display font-black text-white mb-1">Builds Personalizadas</h4>
+                                <p class="text-gray-500 text-sm leading-relaxed">De casas simples a megaestruturas.
+                                    Aten&ccedil;&atilde;o a cada bloco e detalhe do projeto.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass p-5 sm:p-7 rounded-[24px] sm:rounded-[28px] mc-card-hover"
+                        style="border:1px solid rgba(34,197,94,0.1)">
+                        <div class="flex items-start gap-3 sm:gap-4">
+                            <div class="w-10 sm:w-12 h-10 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center text-green-400 text-lg sm:text-xl flex-shrink-0"
+                                style="background:rgba(34,197,94,0.12)"><i class="fa-solid fa-server"></i></div>
+                            <div>
+                                <h4 class="font-display font-black text-white mb-1">Configura&ccedil;&atilde;o de
+                                    Servidores</h4>
+                                <p class="text-gray-500 text-sm leading-relaxed">Suporte na cria&ccedil;&atilde;o,
+                                    configura&ccedil;&atilde;o e manuten&ccedil;&atilde;o de servidores. Java &amp;
+                                    Bedrock.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass p-5 sm:p-7 rounded-[24px] sm:rounded-[28px] mc-card-hover"
+                        style="border:1px solid rgba(34,197,94,0.1)">
+                        <div class="flex items-start gap-3 sm:gap-4">
+                            <div class="w-10 sm:w-12 h-10 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center text-green-400 text-lg sm:text-xl flex-shrink-0"
+                                style="background:rgba(34,197,94,0.12)"><i class="fa-solid fa-map"></i></div>
+                            <div>
+                                <h4 class="font-display font-black text-white mb-1">Cria&ccedil;&atilde;o de Mapas</h4>
+                                <p class="text-gray-500 text-sm leading-relaxed">Mapas de aventura, puzzle, RPG ou PvP
+                                    com ambientação e história pr&oacute;pria.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass p-5 sm:p-7 rounded-[24px] sm:rounded-[28px] mc-card-hover"
+                        style="border:1px solid rgba(34,197,94,0.1)">
+                        <div class="flex items-start gap-3 sm:gap-4">
+                            <div class="w-10 sm:w-12 h-10 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center text-green-400 text-lg sm:text-xl flex-shrink-0"
+                                style="background:rgba(34,197,94,0.12)"><i class="fa-solid fa-lightbulb"></i></div>
+                            <div>
+                                <h4 class="font-display font-black text-white mb-1">Recomenda&ccedil;&otilde;es &amp;
+                                    Consultoria</h4>
+                                <p class="text-gray-500 text-sm leading-relaxed">Plugins, mods, mec&acirc;nicas e
+                                    sugest&otilde;es estrat&eacute;gicas para melhorar seu projeto MC.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ───────────── SKRIPT ───────────── -->
+    <section id="skript" class="py-16 sm:py-24 relative bg-dark-800/50 mc-soon">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 sm:mb-16">
+                <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-xs font-bold text-yellow-400 mb-5"
+                    style="border:1px solid rgba(245,158,11,0.25)">
+                    <i class="fa-solid fa-scroll"></i> SKRIPT &mdash; PLUGIN MINECRAFT
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-black text-white mb-4">
+                    Skripts para <span class="text-gradient-yellow italic">Minecraft</span>
+                </h2>
+                <p class="text-gray-500 max-w-xl mx-auto font-medium text-sm sm:text-base">
+                    Cria&ccedil;&atilde;o de sistemas, comandos, eventos e automa&ccedil;&otilde;es usando o plugin
+                    Skript direto no seu servidor.
+                </p>
+            </div>
+
+            <!-- Skill nivel -->
+            <div class="glass p-6 sm:p-8 rounded-[28px] sm:rounded-[40px] mb-8 sm:mb-10"
+                style="border:1px solid rgba(245,158,11,0.15)">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-0 sm:justify-between mb-6">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-display font-black text-white">N&iacute;vel com Skript</h3>
+                        <p class="text-gray-500 text-sm">Consigo fazer sistemas completos e &uacute;teis para servidores
+                        </p>
+                    </div>
+                    <span class="plan-badge badge-sk self-start sm:self-auto"
+                        style="font-size:12px;padding:6px 16px">Bom &mdash; 75%</span>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-sm font-bold text-gray-300">Comandos
+                                &amp; Sistemas</span><span class="text-xs font-black text-yellow-400">78%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-fill skill-fill-yellow" style="width:78%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-sm font-bold text-gray-300">Eventos
+                                &amp; Triggers</span><span class="text-xs font-black text-yellow-400">80%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-fill skill-fill-yellow" style="width:80%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2"><span
+                                class="text-sm font-bold text-gray-300">Vari&aacute;veis &amp; Loops</span><span
+                                class="text-xs font-black text-yellow-400">72%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-fill skill-fill-yellow" style="width:72%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2"><span class="text-sm font-bold text-gray-300">GUIs
+                                (Menus)</span><span class="text-xs font-black text-yellow-400">65%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-fill skill-fill-yellow" style="width:65%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exemplos de código -->
+            <h3 class="text-lg sm:text-xl font-display font-black text-white mb-5 sm:mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-code text-yellow-400 text-base"></i> Exemplos de Skript
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-5 sm:gap-6 mb-6">
+                <!-- Exemplo 1: Mensagem de entrada -->
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="flex items-center gap-3">
+                            <div class="code-dots">
+                                <div class="code-dot" style="background:#f87171"></div>
+                                <div class="code-dot" style="background:#fbbf24"></div>
+                                <div class="code-dot" style="background:#4ade80"></div>
+                            </div>
+                            <span
+                                style="font-size:11px;color:#6b7280;font-family:'JetBrains Mono',monospace">entrada.sk</span>
+                        </div>
+                        <span class="plan-badge badge-sk">Join</span>
+                    </div>
+                    <div class="code-body"><span class="sk-comment"># Mensagem de boas-vindas ao entrar</span>
+                        <span class="sk-event">on join</span><span class="sk-plain">:</span>
+                        <span class="sk-keyword">set join message</span> <span class="sk-keyword">to</span> <span
+                            class="sk-string">""</span>
+                        <span class="sk-keyword">send</span> <span class="sk-string">"&amp;8[&amp;a+&amp;8]
+                            &amp;a%player% entrou!"</span> <span class="sk-keyword">to</span> <span class="sk-func">all
+                            players</span>
+                        <span class="sk-keyword">send</span> <span class="sk-string">"&amp;7Bem-vindo ao servidor,
+                            &amp;a%player%&amp;7!"</span> <span class="sk-keyword">to</span> <span
+                            class="sk-var">player</span>
+                        <span class="sk-keyword">play sound</span> <span
+                            class="sk-string">"entity.experience_orb.pickup"</span> <span class="sk-keyword">to</span>
+                        <span class="sk-var">player</span>
+
+                        <span class="sk-event">on quit</span><span class="sk-plain">:</span>
+                        <span class="sk-keyword">set quit message</span> <span class="sk-keyword">to</span> <span
+                            class="sk-string">""</span>
+                        <span class="sk-keyword">broadcast</span> <span class="sk-string">"&amp;8[&amp;c-&amp;8]
+                            &amp;c%player% saiu."</span>
+                    </div>
+                </div>
+
+                <!-- Exemplo 2: Comando /fly -->
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="flex items-center gap-3">
+                            <div class="code-dots">
+                                <div class="code-dot" style="background:#f87171"></div>
+                                <div class="code-dot" style="background:#fbbf24"></div>
+                                <div class="code-dot" style="background:#4ade80"></div>
+                            </div>
+                            <span
+                                style="font-size:11px;color:#6b7280;font-family:'JetBrains Mono',monospace">fly.sk</span>
+                        </div>
+                        <span class="plan-badge badge-sk">Comando</span>
+                    </div>
+                    <div class="code-body"><span class="sk-comment"># Comando /fly com permissão</span>
+                        <span class="sk-keyword">command</span> <span class="sk-func">/fly</span><span
+                            class="sk-plain">:</span>
+                        <span class="sk-keyword">permission</span><span class="sk-plain">:</span> <span
+                            class="sk-string">servidor.fly</span>
+                        <span class="sk-keyword">permission message</span><span class="sk-plain">:</span> <span
+                            class="sk-string">"&amp;cVoc&ecirc; n&atilde;o tem permiss&atilde;o!"</span>
+                        <span class="sk-keyword">trigger</span><span class="sk-plain">:</span>
+                        <span class="sk-keyword">if</span> <span class="sk-var">player</span> <span
+                            class="sk-keyword">is not</span> <span class="sk-func">flying</span><span
+                            class="sk-plain">:</span>
+                        <span class="sk-keyword">set flight mode</span> <span class="sk-keyword">of</span> <span
+                            class="sk-var">player</span> <span class="sk-keyword">to</span> <span
+                            class="sk-number">true</span>
+                        <span class="sk-keyword">send</span> <span class="sk-string">"&amp;aVoo &amp;l[ATIVADO]"</span>
+                        <span class="sk-keyword">to</span> <span class="sk-var">player</span>
+                        <span class="sk-keyword">else</span><span class="sk-plain">:</span>
+                        <span class="sk-keyword">set flight mode</span> <span class="sk-keyword">of</span> <span
+                            class="sk-var">player</span> <span class="sk-keyword">to</span> <span
+                            class="sk-number">false</span>
+                        <span class="sk-keyword">send</span> <span class="sk-string">"&amp;cVoo
+                            &amp;l[DESATIVADO]"</span> <span class="sk-keyword">to</span> <span
+                            class="sk-var">player</span>
+                    </div>
+                </div>
+
+                <!-- Exemplo 3: Sistema de economia -->
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="flex items-center gap-3">
+                            <div class="code-dots">
+                                <div class="code-dot" style="background:#f87171"></div>
+                                <div class="code-dot" style="background:#fbbf24"></div>
+                                <div class="code-dot" style="background:#4ade80"></div>
+                            </div>
+                            <span
+                                style="font-size:11px;color:#6b7280;font-family:'JetBrains Mono',monospace">coins.sk</span>
+                        </div>
+                        <span class="plan-badge badge-sk">Economia</span>
+                    </div>
+                    <div class="code-body"><span class="sk-comment"># Sistema de coins por matar mob</span>
+                        <span class="sk-keyword">variable</span><span class="sk-plain">:</span>
+                        <span class="sk-plain">{coins::%</span><span class="sk-var">player</span><span
+                            class="sk-plain">%} = </span><span class="sk-number">0</span>
+
+                        <span class="sk-event">on death of</span> <span class="sk-func">any mob</span><span
+                            class="sk-plain">:</span>
+                        <span class="sk-keyword">if</span> <span class="sk-var">attacker</span> <span
+                            class="sk-keyword">is a</span> <span class="sk-func">player</span><span
+                            class="sk-plain">:</span>
+                        <span class="sk-keyword">add</span> <span class="sk-number">10</span> <span
+                            class="sk-keyword">to</span> <span class="sk-plain">{coins::%</span><span
+                            class="sk-var">attacker</span><span class="sk-plain">%}</span>
+                        <span class="sk-keyword">send</span> <span class="sk-string">"&amp;e+10 &amp;6Coins"</span>
+                        <span class="sk-keyword">to</span> <span class="sk-var">attacker</span>
+
+                        <span class="sk-keyword">command</span> <span class="sk-func">/coins</span><span
+                            class="sk-plain">:</span>
+                        <span class="sk-keyword">trigger</span><span class="sk-plain">:</span>
+                        <span class="sk-keyword">send</span> <span class="sk-string">"&amp;6Seus coins:
+                            &amp;e%{coins::%player%}%"</span> <span class="sk-keyword">to</span> <span
+                            class="sk-var">player</span>
+                    </div>
+                </div>
+
+                <!-- Exemplo 4: Anti-chat flood -->
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="flex items-center gap-3">
+                            <div class="code-dots">
+                                <div class="code-dot" style="background:#f87171"></div>
+                                <div class="code-dot" style="background:#fbbf24"></div>
+                                <div class="code-dot" style="background:#4ade80"></div>
+                            </div>
+                            <span
+                                style="font-size:11px;color:#6b7280;font-family:'JetBrains Mono',monospace">antispam.sk</span>
+                        </div>
+                        <span class="plan-badge badge-sk">Anti-Spam</span>
+                    </div>
+                    <div class="code-body"><span class="sk-comment"># Anti-flood de chat com cooldown</span>
+                        <span class="sk-event">on chat</span><span class="sk-plain">:</span>
+                        <span class="sk-keyword">if</span> <span class="sk-plain">{cooldown::%</span><span
+                            class="sk-var">player</span><span class="sk-plain">%}</span> <span class="sk-keyword">is
+                            set</span><span class="sk-plain">:</span>
+                        <span class="sk-keyword">cancel event</span>
+                        <span class="sk-keyword">send</span> <span class="sk-string">"&amp;cAguarde antes de falar
+                            novamente!"</span> <span class="sk-keyword">to</span> <span class="sk-var">player</span>
+                        <span class="sk-keyword">stop</span>
+                        <span class="sk-keyword">set</span> <span class="sk-plain">{cooldown::%</span><span
+                            class="sk-var">player</span><span class="sk-plain">%}</span> <span
+                            class="sk-keyword">to</span> <span class="sk-number">true</span>
+                        <span class="sk-keyword">wait</span> <span class="sk-number">3</span> <span
+                            class="sk-keyword">seconds</span>
+                        <span class="sk-keyword">delete</span> <span class="sk-plain">{cooldown::%</span><span
+                            class="sk-var">player</span><span class="sk-plain">%}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- O que posso fazer -->
+            <div class="glass p-6 sm:p-8 rounded-[28px] sm:rounded-[40px]"
+                style="border:1px solid rgba(245,158,11,0.12)">
+                <h4 class="text-base sm:text-lg font-display font-black text-white mb-5">O que posso fazer com Skript
+                </h4>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 sm:gap-4">
+                    <div class="glass p-3 sm:p-4 rounded-[16px] sm:rounded-[18px] text-center"
+                        style="transition:all .3s;border:1px solid transparent"
+                        onmouseenter="this.style.borderColor='rgba(245,158,11,0.3)'"
+                        onmouseleave="this.style.borderColor='transparent'">
+                        <i class="fa-solid fa-terminal text-yellow-400 text-lg sm:text-xl mb-2 block"></i>
+                        <span class="text-xs font-bold text-gray-300">Comandos</span>
+                    </div>
+                    <div class="glass p-3 sm:p-4 rounded-[16px] sm:rounded-[18px] text-center"
+                        style="transition:all .3s;border:1px solid transparent"
+                        onmouseenter="this.style.borderColor='rgba(245,158,11,0.3)'"
+                        onmouseleave="this.style.borderColor='transparent'">
+                        <i class="fa-solid fa-bolt text-yellow-400 text-lg sm:text-xl mb-2 block"></i>
+                        <span class="text-xs font-bold text-gray-300">Eventos</span>
+                    </div>
+                    <div class="glass p-3 sm:p-4 rounded-[16px] sm:rounded-[18px] text-center"
+                        style="transition:all .3s;border:1px solid transparent"
+                        onmouseenter="this.style.borderColor='rgba(245,158,11,0.3)'"
+                        onmouseleave="this.style.borderColor='transparent'">
+                        <i class="fa-solid fa-coins text-yellow-400 text-lg sm:text-xl mb-2 block"></i>
+                        <span class="text-xs font-bold text-gray-300">Economia</span>
+                    </div>
+                    <div class="glass p-3 sm:p-4 rounded-[16px] sm:rounded-[18px] text-center"
+                        style="transition:all .3s;border:1px solid transparent"
+                        onmouseenter="this.style.borderColor='rgba(245,158,11,0.3)'"
+                        onmouseleave="this.style.borderColor='transparent'">
+                        <i class="fa-solid fa-shield-halved text-yellow-400 text-lg sm:text-xl mb-2 block"></i>
+                        <span class="text-xs font-bold text-gray-300">Anti-Grief</span>
+                    </div>
+                    <div class="glass p-3 sm:p-4 rounded-[16px] sm:rounded-[18px] text-center"
+                        style="transition:all .3s;border:1px solid transparent"
+                        onmouseenter="this.style.borderColor='rgba(245,158,11,0.3)'"
+                        onmouseleave="this.style.borderColor='transparent'">
+                        <i class="fa-solid fa-store text-yellow-400 text-lg sm:text-xl mb-2 block"></i>
+                        <span class="text-xs font-bold text-gray-300">Loja GUI</span>
+                    </div>
+                    <div class="glass p-3 sm:p-4 rounded-[16px] sm:rounded-[18px] text-center"
+                        style="transition:all .3s;border:1px solid transparent"
+                        onmouseenter="this.style.borderColor='rgba(245,158,11,0.3)'"
+                        onmouseleave="this.style.borderColor='transparent'">
+                        <i class="fa-solid fa-list text-yellow-400 text-lg sm:text-xl mb-2 block"></i>
+                        <span class="text-xs font-bold text-gray-300">Scoreboard</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ───────────── ROBLOX ───────────── -->
+    <section id="roblox" class="py-16 sm:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 sm:mb-16">
+                <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-xs font-bold text-red-400 mb-5"
+                    style="border:1px solid rgba(220,38,38,0.25)">
+                    <i class="fa-solid fa-gamepad"></i> ROBLOX
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-black text-white mb-4">
+                    Experi&ecirc;ncia em <span class="text-gradient-red italic">Roblox</span>
+                </h2>
+                <p class="text-gray-500 max-w-xl mx-auto font-medium text-sm sm:text-base">
+                    Dublador profissional, builder e dev Lua iniciante no ecossistema Roblox.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 sm:gap-10 mb-8 sm:mb-10">
+                <!-- DUBLAGEM -->
+                <div>
+                    <div class="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
+                        <div class="w-10 sm:w-12 h-10 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center text-brand-400 text-lg sm:text-xl"
+                            style="background:rgba(124,58,237,0.15)">
+                            <i class="fa-solid fa-microphone"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-display font-black text-white">Dublagem &amp; Vozes</h3>
+                            <p class="text-xs text-brand-400 font-black uppercase tracking-widest">Muito Bom &mdash; 4
+                                anos</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="glass p-5 sm:p-6 rounded-[22px] sm:rounded-[24px] rb-card-hover"
+                            style="border:1px solid rgba(220,38,38,0.1)">
+                            <div class="flex items-center gap-3 mb-2"><i
+                                    class="fa-solid fa-venus text-pink-400"></i><span class="font-bold text-white">Vozes
+                                    Femininas</span></div>
+                            <p class="text-gray-500 text-sm leading-relaxed">Personagens femininos naturais e
+                                expressivos. De hero&iacute;nas a vil&atilde;s com personalidade.</p>
+                        </div>
+                        <div class="glass p-5 sm:p-6 rounded-[22px] sm:rounded-[24px] rb-card-hover"
+                            style="border:1px solid rgba(220,38,38,0.1)">
+                            <div class="flex items-center gap-3 mb-2"><i
+                                    class="fa-solid fa-skull text-purple-400"></i><span
+                                    class="font-bold text-white">Vozes de Vil&otilde;es</span></div>
+                            <p class="text-gray-500 text-sm leading-relaxed">Antagonistas com carisma e profundidade.
+                                Vil&otilde;es que marcam quem joga.</p>
+                        </div>
+                        <div class="glass p-5 sm:p-6 rounded-[22px] sm:rounded-[24px] rb-card-hover"
+                            style="border:1px solid rgba(220,38,38,0.1)">
+                            <div class="flex items-center gap-3 mb-2"><i
+                                    class="fa-solid fa-book-open text-blue-400"></i><span
+                                    class="font-bold text-white">Narra&ccedil;&atilde;o</span></div>
+                            <p class="text-gray-500 text-sm leading-relaxed">Narrador para cinemáticas, intros e
+                                tutoriais. Tom adaptado a cada contexto.</p>
+                        </div>
+                        <div class="glass p-5 sm:p-6 rounded-[22px] sm:rounded-[24px] rb-card-hover"
+                            style="border:1px solid rgba(220,38,38,0.1)">
+                            <div class="flex items-center gap-3 mb-2"><i
+                                    class="fa-solid fa-music text-yellow-400"></i><span
+                                    class="font-bold text-white">Efeitos Sonoros &amp; M&uacute;sicas</span></div>
+                            <p class="text-gray-500 text-sm leading-relaxed">Efeitos &uacute;nicos e m&uacute;sicas
+                                originais criados especialmente para seu jogo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HABILIDADES ROBLOX -->
+                <div>
+                    <div class="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
+                        <div class="w-10 sm:w-12 h-10 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center text-red-400 text-lg sm:text-xl"
+                            style="background:rgba(220,38,38,0.12)">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-display font-black text-white">Habilidades no Roblox</h3>
+                            <p class="text-xs text-red-400 font-black uppercase tracking-widest">N&iacute;veis reais
+                                &mdash; sem mentira</p>
+                        </div>
+                    </div>
+
+                    <div class="glass p-7 sm:p-8 rounded-[28px] sm:rounded-[32px] mb-4"
+                        style="border:1px solid rgba(220,38,38,0.12)">
+                        <div class="space-y-5 sm:space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2"><span
+                                        class="text-sm font-bold text-gray-300">Dublagem</span><span
+                                        class="text-xs font-black text-brand-400">95% &mdash; Muito Bom</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-fill skill-fill-purple" style="width:95%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2"><span
+                                        class="text-sm font-bold text-gray-300">Builds Roblox</span><span
+                                        class="text-xs font-black text-red-400">75% &mdash; Bom</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-fill skill-fill-red" style="width:75%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2"><span
+                                        class="text-sm font-bold text-gray-300">Anima&ccedil;&otilde;es
+                                        Roblox</span><span class="text-xs font-black text-orange-400">55% &mdash;
+                                        M&eacute;dio</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-fill skill-fill-orange" style="width:55%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2"><span class="text-sm font-bold text-gray-300">Lua
+                                        / Luau</span><span class="text-xs font-black text-gray-400">35% &mdash;
+                                        Iniciante</span></div>
+                                <div class="skill-bar">
+                                    <div class="skill-fill"
+                                        style="width:35%;background:linear-gradient(90deg,#374151,#6b7280)"></div>
+                                </div>
+                                <p class="text-xs text-gray-600 mt-1">Ainda aprendendo &mdash; honestidade antes de tudo
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass p-5 sm:p-6 rounded-[22px] sm:rounded-[24px]"
+                        style="border:1px solid rgba(220,38,38,0.1)">
+                        <h4 class="text-xs font-black text-gray-500 uppercase tracking-widest mb-3">O que fa&ccedil;o no
+                            Roblox</h4>
+                        <div>
+                            <span class="tag">Dublagem</span><span class="tag">Vozes</span>
+                            <span class="tag">Efeitos Sonoros</span><span class="tag">M&uacute;sicas</span>
+                            <span class="tag">Builds</span><span class="tag">Anima&ccedil;&otilde;es</span>
+                            <span class="tag">Lua b&aacute;sico</span><span
+                                class="tag">Recomenda&ccedil;&otilde;es</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ───────────── CONTATO ───────────── -->
+    <section id="contato" class="py-16 sm:py-24 relative bg-dark-800/50 mc-soon">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center">
+            <div
+                class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-xs font-bold text-brand-400 mb-5 border-brand-500/20">
+                <i class="fa-brands fa-discord text-indigo-400"></i> CONTATO
+            </div>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-black text-white mb-4">
+                Vamos trabalhar <span class="text-gradient-purple italic">juntos?</span>
+            </h2>
+            <p class="text-gray-500 font-medium mb-8 sm:mb-10 text-sm sm:text-base">
+                Precisa de dublagem, Skript, build ou consultoria para Minecraft ou Roblox? Me chama no Discord!
+            </p>
+
+            <div class="glass p-6 sm:p-8 rounded-[32px] sm:rounded-[40px] border-brand-500/15 mb-6">
+                <a href="https://discord.com/users/florkw" target="_blank"
+                    class="flex items-center gap-4 sm:gap-5 p-5 sm:p-6 rounded-[24px] card-hover transition-all group"
+                    style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2)">
+                    <div class="w-14 sm:w-16 h-14 sm:h-16 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl group-hover:scale-110 transition-transform flex-shrink-0"
+                        style="background:rgba(99,102,241,0.2)">
+                        <i class="fa-brands fa-discord text-indigo-400"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-[10px] sm:text-xs font-black text-gray-500 uppercase tracking-widest mb-1">
+                            Discord</div>
+                        <div class="text-xl sm:text-2xl font-display font-black text-white">florkw</div>
+                        <div class="text-xs text-indigo-400 font-semibold mt-1">Clique para ir ao perfil</div>
+                    </div>
+                    <div class="ml-auto text-indigo-400 opacity-50 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+            </div>
+
+            <div class="flex items-center justify-center gap-2 text-gray-600 text-sm">
+                <div class="dot-online"></div>
+                <span>Dispon&iacute;vel para novos projetos</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="border-top:1px solid rgba(255,255,255,0.05)" class="py-6 sm:py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-gray-600 text-xs sm:text-sm font-medium">
+                &copy; 2025 <span class="text-brand-400 font-bold">florkw</span> &mdash; Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ───────────── SCRIPTS ───────────── -->
+    <script>
+        // ── STAR CANVAS ──
+        const canvas = document.getElementById('star-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [], mouse = { x: null, y: null, radius: 150 };
+
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; initStars(); }
+        class Star {
+            constructor() {
+                this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.8; this.baseX = this.x; this.baseY = this.y;
+                this.density = (Math.random() * 30) + 1;
+                this.color = `rgba(${150 + Math.random() * 105},${150 + Math.random() * 105},255,${0.4 + Math.random() * 0.6})`;
+            }
+            draw() {
+                ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+                if (Math.random() > 0.995) this.size = Math.random() * 2.2;
+            }
+            update() {
+                let dx = mouse.x - this.x, dy = mouse.y - this.y, dist = Math.sqrt(dx * dx + dy * dy);
+                if (mouse.x && dist < mouse.radius) {
+                    let f = (mouse.radius - dist) / mouse.radius;
+                    this.x -= (dx / dist) * f * this.density; this.y -= (dy / dist) * f * this.density;
+                } else {
+                    if (this.x !== this.baseX) this.x -= (this.x - this.baseX) / 15;
+                    if (this.y !== this.baseY) this.y -= (this.y - this.baseY) / 15;
+                }
+            }
+        }
+        function initStars() { stars = []; let n = (canvas.width * canvas.height) / 7000; for (let i = 0; i < n; i++) stars.push(new Star()); }
+        function animateStars() { ctx.clearRect(0, 0, canvas.width, canvas.height); stars.forEach(s => { s.draw(); s.update(); }); requestAnimationFrame(animateStars); }
+
+        // Touch support para mobile
+        window.addEventListener('touchmove', e => {
+            const t = e.touches[0];
+            mouse.x = t.clientX; mouse.y = t.clientY;
+        }, { passive: true });
+        window.addEventListener('touchend', () => { mouse.x = null; mouse.y = null; });
+        window.addEventListener('mousemove', e => { mouse.x = e.x; mouse.y = e.y; });
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas(); animateStars();
+
+        // ── 3D TILT (desktop only) ──
+        const isMobile = window.innerWidth < 768;
+        if (!isMobile) {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+                    card.style.transform = `rotateX(${(r.height / 2 - y) / 8}deg) rotateY(${(x - r.width / 2) / 8}deg) scale(1.05)`;
+                    card.style.setProperty('--shine-x', `${(x / r.width) * 100}%`);
+                    card.style.setProperty('--shine-y', `${(y / r.height) * 100}%`);
+                    card.style.setProperty('--shine-opacity', '1');
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+                    card.style.setProperty('--shine-opacity', '0');
+                });
+            });
+        }
+
+        // ── NAVBAR SCROLL ──
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('py-2', window.scrollY > 50);
+        });
+
+        // ── COUNTER ──
+        const counterObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const c = entry.target, target = +c.getAttribute('data-target'), inc = target / 80;
+                let curr = 0;
+                const update = () => { curr += inc; if (curr < target) { c.innerText = Math.ceil(curr).toLocaleString(); requestAnimationFrame(update); } else c.innerText = target.toLocaleString() + '+'; };
+                update(); counterObserver.unobserve(c);
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+
+        // ── MOBILE MENU ──
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('open');
+            document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+        }
+        function closeMobileNav(el) {
+            const href = el.getAttribute('href');
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.remove('open');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                const target = document.querySelector(href);
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            }, 200);
+        }
+
+        // ── SMOOTH SCROLL (desktop) ──
+        document.querySelectorAll('a[href^="#"]:not([onclick])').forEach(a => {
+            a.addEventListener('click', e => {
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+            });
+        });
+    </script>
+</body>
+
+</html>
